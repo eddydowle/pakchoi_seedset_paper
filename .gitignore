@@ -50,3 +50,7 @@ rsconnect/
 
 # Word output
 heather_analyses_cleaning/*.docx
+
+# Table formatted in Excel
+heather_analyses_cleaning/Table.xlsx
+

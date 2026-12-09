@@ -31,6 +31,7 @@ library(multcomp)
 library(multcompView)
 library(kableExtra)
 library(DHARMa)
+library(mixOmics)
 panderOptions('table.alignment.default', function(df)
     ifelse(sapply(df, is.numeric), 'left', 'left'))
 panderOptions('table.split.table', Inf)
@@ -86,7 +87,7 @@ The original cleaned data is loaded and some of the 'labels' are changed.
 ```{r}
 load(file="Cleaned_datasets/pc_seed_data_cleaned.rda")
   
-pc <- pc %>% mutate(Treatment=fct_recode(Treatment, "HP"="Hand pollinated"),
+pc <- pc %>% mutate(Treatment=fct_recode(Treatment, "Hand"="Hand pollinated"),
                             Simplified_Boundary=fct_recode(Simplified_Boundary, 
                                         "Old SNH"="Old native",
                                         "New SNH"="New native"),
@@ -111,7 +112,8 @@ pc <- pc %>% mutate(Treatment=fct_recode(Treatment, "HP"="Hand pollinated"),
                             Type_of_farm=fct_recode(Type_of_farm, "Cropping"="Arable"),
                             Site=factor(paste(as.character(Farm), as.character(Simplified_Boundary), sep=":"))) %>%
   mutate(Native_new_age=fct_relevel(Native_new_age, "Control farm", "Bare fence", "One-year old new SNH", 
-                                    "Two-year old new SNH", "Three-year old new SNH", "Old SNH")) %>%
+                                    "Two-year old new SNH", "Three-year old new SNH", "Old SNH"),
+         Treatment=fct_relevel(Treatment, "Open")) %>%
   rename(Boundary_type=Simplified_Boundary, Seeds_viable=`Seed viable`) 
 
 str(pc, vec.len = 2) 
@@ -344,7 +346,32 @@ emm %>% as.data.frame() %>%
 
 contrast(emm, method="pairwise", adjust="fdr", type = "response") %>%
   as.data.frame() %>%
-  dplyr::select(-SE, -df) %>%
+  dplyr::select(-SE, -df, -null) %>%
+  kable(format="pandoc", digits=3)
+```
+
+## Tables for paper (S15)
+
+```{r}
+emm <- emmeans(mod.lm, ~Treatment|Boundary_type:Type_of_farm:Year, type="response", adjust="fdr")
+contrast(emm, method="pairwise", adjust="fdr", type = "response") %>%
+  as.data.frame() %>%
+  dplyr::select(-df, -null) %>%
+  dplyr::select(Year, Type_of_farm, Boundary_type, contrast, ratio, SE, z.ratio, p.value) %>%
+  kable(format="pandoc", digits=4)
+
+emm <- emmeans(mod.lm, ~Treatment|Boundary_type:Type_of_farm, type="response", adjust="fdr")
+contrast(emm, method="pairwise", adjust="fdr", type = "response") %>%
+  as.data.frame() %>%
+  dplyr::select(-df, -null) %>%
+  dplyr::select(Type_of_farm, Boundary_type, contrast, ratio, SE, z.ratio, p.value) %>%
+  kable(format="pandoc", digits=3)
+
+emm <- emmeans(mod.lm, ~Boundary_type|Type_of_farm:Treatment, type="response", adjust="fdr")
+contrast(emm, method="pairwise", adjust="fdr", type = "response") %>%
+  as.data.frame() %>%
+  dplyr::select(-df, -null) %>%
+  dplyr::select(Type_of_farm, Treatment, contrast, ratio, SE, z.ratio, p.value) %>%
   kable(format="pandoc", digits=3)
 ```
 
@@ -360,6 +387,7 @@ preddata <- pc_mod %>% dplyr::select(
   Seeds_viable
 )
 
+emm <- emmeans(mod.lm, ~Treatment|Boundary_type:Type_of_farm:Year, type="response", adjust="fdr")
 emm_ci <- emm %>% as.data.frame() %>% 
   rename(Predicted_mean=response, lower.CL=asymp.LCL, upper.CL=asymp.UCL) %>%
   dplyr::select(-SE, -df) 
@@ -409,87 +437,12 @@ preddata %>%
   )
 ```
 
-```{r, fig.height=4, fig.width=7, eval=FALSE}
-set.seed(4)
-preddata %>% 
-  rbind(closed) %>%
-  ggplot(aes(x=Type_of_farm:Treatment, y=Seeds_viable, color=Boundary_type:Type_of_farm)) + 
-  geom_jitter(height=0.1, width=0.3, size=0.3, color="grey70") + 
-  geom_point(aes(y = Predicted_mean, color=Boundary_type:Type_of_farm), size = 2, data = emm_ci) +
-  geom_line(aes(y = Predicted_mean, color=Boundary_type:Type_of_farm, group=Type_of_farm:Boundary_type:Year), 
-            linewidth = 0.5, linetype = "31", data = emm_ci) + # 2 is the length and 1 is gap size
-  geom_errorbar(aes(y=Predicted_mean, ymin = lower.CL, ymax = upper.CL), width = 0.2, linewidth= 0.5, data = emm_ci) + 
-  facet_grid(Year~Boundary_type) + 
-  theme_bw(base_size=11) +
-  labs(x="", y="Number of viable seeds", color="") +
-  scale_color_manual(values = my_colors)+
-  theme(legend.position = "none") +
-  theme(
-    panel.spacing = unit(0, "pt") # Might need -0.5 for html
-  ) +
-  scale_y_continuous(limits = c(0, 40), breaks = seq(0, 40, by=5)) +
-  theme(axis.text.x = element_text(angle=45, hjust=1, vjust=1))  +
-  theme(
-    strip.background = element_blank(),
-    strip.text = element_text(colour = "black", size=10) 
-  ) +
-  scale_x_discrete(labels = c(
-    rep(c("HP", "Open", "Closed"), 2) 
-  )) +
-  annotate("text", x = 2, y = -Inf, label = "Cropping",
-           vjust = 5.5, size=3.4) +
-  annotate("text", x = 5, y = -Inf, label = "Dairy",
-           vjust = 5.5, size=3.4) +
-  coord_cartesian(clip = "off") +
-  theme(
-    axis.title.x = element_blank(),
-    plot.margin = margin(b = 18, l=4)
-  )
-set.seed(4)
-preddata %>% 
-  rbind(closed) %>%
-  ggplot(aes(x=Type_of_farm:Treatment, y=Seeds_viable, color=Boundary_type:Type_of_farm)) + 
-  geom_jitter(height=0.1, width=0.3, size=0.3, color="grey75") + 
-  geom_point(aes(y = Predicted_mean, color=Boundary_type:Type_of_farm), size = 2, data = emm_ci) +
-  geom_line(aes(y = Predicted_mean, color=Boundary_type:Type_of_farm, group=Type_of_farm:Boundary_type:Year), 
-            linewidth = 0.5, linetype = "22", data = emm_ci) + # 2 is sha length and 1 is gap size
-  geom_errorbar(aes(y=Predicted_mean, ymin = lower.CL, ymax = upper.CL), width = 0.2, linewidth= 0.5, data = emm_ci) + 
-  facet_grid(Year~Boundary_type) + 
-  theme_bw(base_size=11) +
-  labs(x="", y="Number of viable seeds", color="") +
-  scale_color_manual(values = my_colors)+
-  theme(legend.position = "none") +
-  theme(
-    panel.spacing = unit(0, "pt") # Might need -0.5 for html
-  ) +
-  scale_y_continuous(limits = c(0, 40), breaks = seq(0, 40, by=5)) +
-  theme(axis.text.x = element_text(angle=45, hjust=1, vjust=1))  +
-  theme(
-    strip.background = element_blank(),
-    strip.text = element_text(colour = "black", size=10) 
-  ) +
-  scale_x_discrete(labels = c(
-    rep(c("HP", "Open", "Closed"), 2) 
-  )) +
-  annotate("text", x = 2, y = -Inf, label = "Cropping",
-           vjust = 5.5, size=3.4) +
-  annotate("text", x = 5, y = -Inf, label = "Dairy",
-           vjust = 5.5, size=3.4) +
-  coord_cartesian(clip = "off") +
-  theme(
-    axis.title.x = element_blank(),
-    plot.margin = margin(b = 18, l =4)
-  )
-```
- 
 ## Graph of data with model predictions and letters
 
 ```{r, fig.height=5, fig.width=7}
 sig_letters <-  cld(emm, adjust = "fdr", Letters = letters) %>% 
   rename(Predicted_mean=response, lower.CL=asymp.LCL, upper.CL=asymp.UCL) %>%
   dplyr::select(-SE, -df) 
-
-# geom_text(data = as.data.frame(emm_letters), aes(x = treatment, y = letters_y, label = .group), vjust = -1, color="#0072B2")
 
 set.seed(4)
 preddata %>% 
@@ -510,13 +463,15 @@ preddata %>%
   ) +
   scale_y_continuous(limits = c(-0.1, 40), breaks = seq(0, 40, by=5)) +
   theme(axis.text.x = element_text(angle=45, hjust=1, vjust=1))  +
-  theme(:
+  theme(
     strip.background = element_blank(),
     strip.text = element_text(colour = "black", size=10) 
   ) +
   scale_x_discrete(labels = c(
     rep(c("HP", "Open", "Closed"), 2) 
-  )) +
+  )) + 
+  geom_text(data = as.data.frame(sig_letters), aes(x = Type_of_farm:Treatment, y = upper.CL + 1, color=Boundary_type:Type_of_farm, label = .group), 
+            vjust = -1) +
   annotate("text", x = 2, y = -Inf, label = "Cropping",
            vjust = 5.5, size=3.4) +
   annotate("text", x = 5, y = -Inf, label = "Dairy",
@@ -526,4 +481,185 @@ preddata %>%
     axis.title.x = element_blank(),
     plot.margin = margin(b = 18, l=4)
   )
+
+```
+
+# Bringing together for paper
+
+## Join the datasets
+
+```{r}
+pc_eddy <- read_excel("Excel_files_from_Brad/PakChoi_Diversity_estimates_forHeatherNov2026.xlsx") %>%
+  mutate(Season=str_replace(Season, "/", "-"),
+         unique_sample=str_replace(unique_sample, "/", "-"),
+         unique_sample=str_replace(unique_sample, "_maan", "_Maan"),
+         unique_sample=str_replace(unique_sample, "_view", "_View"),
+         Farm_name=str_replace(Farm_name, "_maan", "_Maan"),
+         Farm_name=str_replace(Farm_name, "_view", "_View")) %>%
+  rename(flower_count=`Flower count`)
+                      
+newdat <- pc_mod %>% 
+  dplyr::select(Treatment, Boundary_type, Type_of_farm, Year, Site, Rep, Seeds_viable) %>% 
+  group_by(Treatment, Boundary_type, Type_of_farm, Year, Site, Rep) %>%
+  summarise(Seeds_viable=mean(Seeds_viable), .groups = "drop")
+
+newdat$predicted_seeds_viable <- predict(mod.lm, newdata = newdat, type="response")
+
+newdat <- newdat %>% 
+  group_by(Treatment, Boundary_type, Type_of_farm, Year, Site) %>%
+  summarise(raw_seeds_viable=mean(Seeds_viable), predicted_seeds_viable=mean(predicted_seeds_viable), .groups = "drop") %>%
+  separate(Site, into=c("Farm_name", "Boundary_type"), sep=":") %>%
+  separate(Year, into=c(NA, "Season"), sep=" ") %>%
+  mutate(Farm_name=str_replace(Farm_name, " ", "_")) %>%
+  mutate(Farm_name=str_replace(Farm_name, " ", "_")) %>%
+  pivot_wider(names_from=Treatment, values_from = c(raw_seeds_viable, predicted_seeds_viable)) %>%
+  mutate(raw_seed_deficit = (1-raw_seeds_viable_Open/raw_seeds_viable_Hand), 
+         predicted_seed_deficit = (1-predicted_seeds_viable_Open/predicted_seeds_viable_Hand), .keep="unused") %>% 
+  mutate(unique_sample = paste(Boundary_type, Farm_name, Season, sep=" ")) %>%
+  dplyr::select(-Type_of_farm, -Boundary_type)
+
+pc_mod2 <- newdat %>% inner_join(pc_eddy, by=c("unique_sample", "Season", "Farm_name")) %>%
+  dplyr::select(unique_sample, Season, Date, `Farm type`, Site, Farm_name, Boundary_descriptor, Boundary_descriptor_full, everything())
+
+# setdiff(newdat$unique_sample, pc_eddy$unique_sample)
+# setdiff(pc_eddy$unique_sample, newdat$unique_sample) 
+
+# table(pc_mod2$Type_of_farm, pc_mod2$`Farm type`)
+# table(pc_mod2$Boundary_type, pc_mod2$Boundary_descriptor)
+```
+
+These unique_sample values are missing from the seed data:
+`r setdiff(pc_eddy$unique_sample, newdat$unique_sample)`.
+
+The data has 64 observations when it is joined together.
+
+```{r}
+str(pc_mod2)
+
+write.csv(pc_mod2, file="predictions.csv", row.names=FALSE)
+```
+
+
+```{r, eval=FALSE}
+## PCA with predicted data
+pc_mod2 <- pc_mod2 %>% column_to_rownames(var="unique_sample")
+X <- pc_mod2 %>% dplyr::select(flower_count, starts_with("predicted"))
+set.seed(1984) 
+coef.pca <- mixOmics::pca(X, ncomp = 2, center = TRUE, scale = TRUE) 
+plotIndiv(coef.pca, comp = c(1, 2), ind.names = FALSE, 
+          group = pc_mod2$Season, 
+          ellipse=TRUE, 
+          legend = TRUE, title = paste0("PCA using flower count and four predicted variables"), 
+          size.title=rel(1))
+
+plotIndiv(coef.pca, comp = c(1, 2), ind.names = FALSE, 
+          group = pc_mod2$Boundary_descriptor,
+          ellipse=TRUE, 
+          legend = TRUE, title = paste0("PCA using flower count and four predicted variables"), 
+          size.title=rel(1))
+
+plotIndiv(coef.pca, comp = c(1, 2), ind.names = FALSE, 
+          group = pc_mod2$Site,
+          ellipse=FALSE, 
+          legend = TRUE, title = paste0("PCA using flower count and four predicted variables"), 
+          size.title=rel(1))
+```
+
+## Multilevel PCA with predicted data
+
+This accounts for multiple observations from the same site.
+
+```{r, fig.width=8, fig.height=5}
+pc_mod2 <- pc_mod2 %>% column_to_rownames(var="unique_sample")
+X <- pc_mod2 %>% dplyr::select(starts_with("predicted"))
+design <- pc_mod2 %>% dplyr::select(Site)
+
+coef.pca <- mixOmics::pca(X, ncomp = 2, center = TRUE, scale = TRUE, multilevel = design) 
+
+plotIndiv(coef.pca, comp = c(1, 2), ind.names = FALSE, 
+          group = pc_mod2$Season, 
+          ellipse=TRUE, 
+          legend = TRUE, title = paste0("PCA using four predicted variables"), 
+          size.title=rel(1))
+
+plotIndiv(coef.pca, comp = c(1, 2), ind.names = FALSE, 
+          group = pc_mod2$Boundary_descriptor,
+          ellipse=TRUE, 
+          col=my_colors[unique(pc_mod2$Boundary_descriptor)], 
+          legend = TRUE, title = paste0("PCA using four predicted variables"), 
+          size.title=rel(1))
+```
+
+## PLS-DA with predicted data
+
+```{r, fig.width=8, fig.height=5}
+Y <- pc_mod2$Boundary_descriptor
+
+# ggpairs(X) Not issue with high correlations
+
+set.seed(19) 
+splsda.result <- mixOmics::plsda(X, Y, ncomp = 2, multilevel = design, max.iter = 1000) # run the method
+# background = background.predict(splsda.result, comp.predicted=2, dist = "max.dist")
+# plotIndiv(splsda.result,
+#           ind.names = FALSE, 
+#           group = Y, 
+#           background = background,
+#           col=my_colors[unique(pc_mod2$Boundary_descriptor)], 
+#           legend = TRUE, title = paste0("sPLS-DA using flower count and four predicted variables"), 
+#           size.title=rel(1))
+plotIndiv(splsda.result,
+          ind.names = FALSE, 
+          group = Y, 
+          col=my_colors[unique(pc_mod2$Boundary_descriptor)], 
+          ellipse = TRUE,
+          legend = TRUE, title = paste0("PLS-DA using four predicted variables"), 
+          size.title=rel(1))
+```
+
+## Multilevel PCA with raw data
+
+This accounts for multiple observations from the same site.
+
+```{r, fig.width=8, fig.height=5}
+X <- pc_mod2 %>% dplyr::select(starts_with("raw"))
+design <- pc_mod2 %>% dplyr::select(Site)
+
+coef.pca <- mixOmics::pca(X, ncomp = 2, center = TRUE, scale = TRUE, multilevel = design) 
+
+plotIndiv(coef.pca, comp = c(1, 2), ind.names = FALSE, 
+          group = pc_mod2$Season, 
+          ellipse=TRUE, 
+          legend = TRUE, title = paste0("PCA using four raw variables"), 
+          size.title=rel(1))
+
+plotIndiv(coef.pca, comp = c(1, 2), ind.names = FALSE, 
+          group = pc_mod2$Boundary_descriptor,
+          col=my_colors[unique(pc_mod2$Boundary_descriptor)], 
+          ellipse=TRUE, 
+          legend = TRUE, title = paste0("PCA using four raw variables"), 
+          size.title=rel(1))
+```
+
+## PLS-DA with raw data
+
+```{r, fig.width=8, fig.height=5}
+Y <- pc_mod2$Boundary_descriptor
+
+set.seed(19) 
+splsda.result <- mixOmics::plsda(X, Y, ncomp = 2, multilevel = design, max.iter = 1000) # run the method
+# background = background.predict(splsda.result, comp.predicted=2, dist = "max.dist")
+# plotIndiv(splsda.result,
+#           ind.names = FALSE, 
+#           group = Y, 
+#           background = background,
+#           col=my_colors[unique(pc_mod2$Boundary_descriptor)], 
+#           legend = TRUE, title = paste0("sPLS-DA using flower count and four raw variables"), 
+#           size.title=rel(1))
+plotIndiv(splsda.result,
+          ind.names = FALSE, 
+          group = Y, 
+          col=my_colors[unique(pc_mod2$Boundary_descriptor)], 
+          ellipse = TRUE,
+          legend = TRUE, title = paste0("PLS-DA using four raw variables"), 
+          size.title=rel(1))
 ```

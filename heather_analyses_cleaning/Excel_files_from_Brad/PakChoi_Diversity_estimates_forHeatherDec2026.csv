@@ -1,0 +1,114 @@
+unique_sample,Boundary_descriptor,Season,Farm_name,Farm type,Flower count,Site,Date,Boundary_descriptor_full,raw_counts,predicted_counts,raw_sprichness,predicted_sprichness,raw_shanrichness,predicted_shanrichness
+Control farm Ahuriri 2021/22,Control farm,2021/22,Ahuriri,Arable,271,Ahuriri_control,15_03_2022,Off-farm bare fence,11,42.9634687,4,7.037556267,1.033562054,1.325504133
+New SNH Ahuriri 2021/22,New SNH,2021/22,Ahuriri,Arable,233,Ahuriri_plant1,15_03_2022,One year old,22,63.17880911,5,8.690739751,0.726192833,1.015345388
+Control farm Ahuriri 2022/23,Control farm,2022/23,Ahuriri,Arable,269,Ahuriri_control,09_02_2023,Off-farm bare fence,3,13.10813616,3,4.636019131,1.098612289,1.076763199
+New SNH Ahuriri 2022/23,New SNH,2022/23,Ahuriri,Arable,210,Ahuriri_plant1,09_02_2023,Two year old,4,26.64902681,1,6.776185429,0,0.962521688
+Control farm Ahuriri 2023/24,Control farm,2023/24,Ahuriri,Arable,178,Ahuriri_control,15_02_2024,Off-farm bare fence,22,16.54953235,5,5.923622021,1.146595837,1.328712773
+New SNH Ahuriri 2023/24,New SNH,2023/24,Ahuriri,Arable,171,Ahuriri_plant1,15_02_2024,Three year old,78,53.62991468,15,11.9227672,2.173099193,1.780774445
+Old SNH FAR 2021/22,Old SNH,2021/22,FAR,Arable,176,FAR_old,03_03_2022,Old,42,60.14501947,6,8.739816107,0.973804972,1.359720243
+New SNH FAR 2022/23,New SNH,2022/23,FAR,Arable,497,FAR_plant1,20_02_2023,Two year old,246,110.334368,15,10.07397348,1.744119096,1.62952865
+Old SNH FAR 2022/23,Old SNH,2022/23,FAR,Arable,417,FAR_old,20_02_2023,Old,90,85.56791993,9,11.30585674,1.616018271,1.586840803
+Control farm FAR 2023/24,Control farm,2023/24,FAR,Arable,149,FAR_control,23_02_2024,Off-farm bare fence,47,26.11197602,8,5.721400467,1.698879277,1.453019556
+New SNH FAR 2023/24,New SNH,2023/24,FAR,Arable,150,FAR_plant1,23_02_2024,Three year old,61,91.99209566,12,11.92464123,2.071822014,2.019711479
+Bare fence Garrickfield 2023/24,Bare fence,2023/24,Garrickfield,Arable,396,Garrickfield_bare,06_03_2024,On-farm bare fence,95,57.16322971,12,9.175317715,2.075865897,1.884398911
+Old SNH Garrickfield 2023/24,Old SNH,2023/24,Garrickfield,Arable,355,Garrickfield_old,06_03_2024,Old,209,146.221334,19,15.41745243,2.487808204,2.106105215
+Bare fence Leaderbrand 2021/22,Bare fence,2021/22,Leaderbrand,Arable,171,Leaderbrand_bare,03_03_2022,On-farm bare fence,32,51.96649219,5,6.438715876,1.135288979,1.400661955
+Old SNH Leaderbrand 2021/22,Old SNH,2021/22,Leaderbrand,Arable,159,Leaderbrand_old,03_03_2022,Old,50,53.79489415,5,8.574658832,1.19034049,1.456262481
+Bare fence Leaderbrand 2022/23,Bare fence,2022/23,Leaderbrand,Arable,402,Leaderbrand_bare,20_02_2023,On-farm bare fence,94,38.61040132,15,6.432690647,2.306025122,1.501933344
+Old SNH Leaderbrand 2022/23,Old SNH,2022/23,Leaderbrand,Arable,453,Leaderbrand_old,20_02_2023,Old,92,90.14603695,17,11.93985464,2.18529228,1.762908599
+Bare fence Leaderbrand 2023/24,Bare fence,2023/24,Leaderbrand,Arable,257,Leaderbrand_bare,17_01_2024,On-farm bare fence,33,41.00133211,7,7.844343578,1.456443788,1.721577292
+Old SNH Leaderbrand 2023/24,Old SNH,2023/24,Leaderbrand,Arable,285,Leaderbrand_old,17_01_2024,Old,69,92.65426445,12,13.8671166,1.913327051,1.939100196
+Control farm Limbrick 2023/24,Control farm,2023/24,Limbrick,Arable,387,Limbrick_control,29_02_2024,Off-farm bare fence,28,42.35097849,6,8.205042764,1.537933475,1.736666406
+Bare fence Marr 2021/22,Bare fence,2021/22,Marr,Arable,233,Marr_bare,16_02_2022,On-farm bare fence,27,49.30003992,7,7.003195992,1.68014424,1.36585562
+Old SNH Marr 2021/22,Old SNH,2021/22,Marr,Arable,245,Marr_old,16_02_2022,Old,28,68.528391,6,9.822098381,1.327184239,1.480849078
+Bare fence Marr 2022/23,Bare fence,2022/23,Marr,Arable,214,Marr_bare,08_02_2023,On-farm bare fence,17,15.90180275,4,4.807021501,0.955447141,1.061769249
+Old SNH Marr 2022/23,Old SNH,2022/23,Marr,Arable,211,Marr_old,08_02_2023,Old,46,39.69907255,10,8.481593699,1.709971357,1.271493005
+Bare fence Marr 2023/24,Bare fence,2023/24,Marr,Arable,176,Marr_bare,17_01_2024,On-farm bare fence,27,21.11834374,5,6.482288214,0.87139898,1.390050769
+Old SNH Marr 2023/24,Old SNH,2023/24,Marr,Arable,178,Marr_old,17_01_2024,Old,38,52.94181652,5,11.07493778,0.857861234,1.574197136
+Control farm Nut_Point 2023/24,Control farm,2023/24,Nut_Point,Arable,249,Nut_Point_control,02_03_2024,Off-farm bare fence,25,30.30668016,9,7.014263712,1.788668956,1.645053812
+Old SNH Nut_Point 2023/24,Old SNH,2023/24,Nut_Point,Arable,204,Nut_Point_old,02_03_2024,Old,75,76.20379522,13,12.19988856,2.116917351,1.837665352
+Control farm Tweed 2021/22,Control farm,2021/22,Tweed,Arable,247,Tweed_control,23_03_2022,Off-farm bare fence,74,59.24584677,11,7.107395414,1.729102126,1.4918387
+New SNH Tweed 2021/22,New SNH,2021/22,Tweed,Arable,281,Tweed _plant1,23_03_2022,One year old,73,86.75373784,9,9.26818356,1.562513715,1.255326863
+Control farm Tweed 2022/23,Control farm,2022/23,Tweed,Arable,465,Tweed_control,31_01_2023,Off-farm bare fence,40,31.90718412,8,6.045736503,1.82737763,1.519154164
+New SNH Tweed 2022/23,New SNH,2022/23,Tweed,Arable,425,Tweed _plant1,31_01_2023,Two year old,64,57.94237461,6,8.886081395,1.14842068,1.425772279
+Control farm Tweed 2023/24,Control farm,2023/24,Tweed,Arable,182,Tweed_control,24_02_2024,Off-farm bare fence,15,25.27361664,5,6.263458588,1.263479494,1.544626841
+New SNH Tweed 2023/24,New SNH,2023/24,Tweed,Arable,198,Tweed _plant1,24_02_2024,Three year old,37,71.02743047,7,12.5098895,1.666860881,2.003196513
+New SNH Wakanui 2021/22,New SNH,2021/22,Wakanui,Arable,128,Wakanui_plant1,03_03_2022,One year old,49,58.18790647,9,7.171549639,1.573934689,1.179412066
+New SNH Wakanui 2022/23,New SNH,2022/23,Wakanui,Arable,282,Wakanui_plant1,31_01_2023,Two year old,55,54.27144808,7,7.990411391,1.518975601,1.512087674
+New SNH Wakanui 2023/24,New SNH,2023/24,Wakanui,Arable,189,Wakanui_plant1,19_02_2024,Three year old,134,91.87974064,16,13.00732971,2.452594895,2.246359378
+Bare fence Ward 2021/22,Bare fence,2021/22,Ward,Arable,165,Ward_bare,03_03_2022,On-farm bare fence,62,41.98852364,7,6.101589906,1.003116999,1.201588172
+Old SNH Ward 2021/22,Old SNH,2021/22,Ward,Arable,130,Ward_old,03_03_2022,Old,85,54.78989589,14,8.329733068,1.857073236,1.503152069
+Bare fence Ward 2022/23,Bare fence,2022/23,Ward,Arable,377,Ward_bare,31_01_2023,On-farm bare fence,40,30.41774247,4,6.026916041,1.077996935,1.290572333
+Old SNH Ward 2022/23,Old SNH,2022/23,Ward,Arable,313,Ward_old,31_01_2023,Old,80,79.06906538,18,10.844735,2.00149968,1.737202116
+Bare fence Ward 2023/24,Bare fence,2023/24,Ward,Arable,226,Ward_bare,19_02_2024,On-farm bare fence,15,30.50809288,6,7.163092505,1.529248293,1.482468944
+Old SNH Ward 2023/24,Old SNH,2023/24,Ward,Arable,176,Ward_old,19_02_2024,Old,52,73.55618329,10,12.04273807,1.841881122,1.864951709
+Control farm Ashford_1 2021/22,Control farm,2021/22,Ashford_1,Dairy,144,Ashford_1_control,18_03_2022,Off-farm bare fence,73,49.06663026,4,5.754761234,0.548619182,1.110475543
+New SNH Ashford_1 2021/22,New SNH,2021/22,Ashford_1,Dairy,126,Ashford_1 _plant1,18_03_2022,One year old,91,59.12572379,13,7.306864268,1.190320794,1.055752058
+Control farm Ashford_1 2022/23,Control farm,2022/23,Ashford_1,Dairy,409,Ashford_1_control,03_02_2023,Off-farm bare fence,46,38.07019156,9,5.768943668,1.689200453,1.31516435
+New SNH Ashford_1 2022/23,New SNH,2022/23,Ashford_1,Dairy,385,Ashford_1 _plant1,03_02_2023,Two year old,86,73.72764757,15,9.277239534,2.118970244,1.529499275
+Control farm Ashford_1 2023/24,Control farm,2023/24,Ashford_1,Dairy,378,Ashford_1_control,27_02_2024,Off-farm bare fence,61,64.66252633,8,8.42341115,1.778066394,1.711214229
+New SNH Ashford_1 2023/24,New SNH,2023/24,Ashford_1,Dairy,381,Ashford_1 _plant1,27_02_2024,Three year old,70,176.4180461,11,17.64544326,2.040509768,2.431855546
+Old SNH Dorie 2021/22,Old SNH,2021/22,Dorie,Dairy,119,Dorie_old,04_03_2022,Old,14,45.82940245,7,8.015483334,1.871160414,1.444534183
+Old SNH Dorie 2022/23,Old SNH,2022/23,Dorie,Dairy,354,Dorie_old,01_02_2023,Old,111,79.79964664,14,11.35539557,1.655835191,1.769806207
+Old SNH Dorie 2023/24,Old SNH,2023/24,Dorie,Dairy,308,Dorie_old,06_03_2024,Old,100,109.3767412,19,15.01141657,2.428086619,2.085827785
+Bare fence Kenburn 2021/22,Bare fence,2021/22,Kenburn,Dairy,446,Kenburn_bare,18_01_2022,On-farm bare fence,46,75.10219399,6,9.143000879,1.354537914,1.597084602
+Control farm Kenburn 2021/22,Control farm,2021/22,Kenburn,Dairy,442,Kenburn_control,18_01_2022,Off-farm bare fence,58,81.8274968,7,8.718930313,1.395839883,1.52106544
+Old SNH Kenburn 2021/22,Old SNH,2021/22,Kenburn,Dairy,207,Kenburn_old,18_01_2022,Old,40,76.61881668,7,9.557613616,0.999351982,1.306705018
+Bare fence Kenburn 2022/23,Bare fence,2022/23,Kenburn,Dairy,237,Kenburn_bare,15_12_2022,On-farm bare fence,5,14.90277629,3,5.043817796,0.950270539,1.056992414
+Control farm Kenburn 2022/23,Control farm,2022/23,Kenburn,Dairy,195,Kenburn_control,15_12_2022,Off-farm bare fence,5,12.15284734,3,4.154688676,0.950270539,0.922582062
+Old SNH Kenburn 2022/23,Old SNH,2022/23,Kenburn,Dairy,204,Kenburn_old,15_12_2022,Old,57,50.02891619,7,8.709704671,1.168808073,1.155488741
+Control farm Kenburn 2023/24,Control farm,2023/24,Kenburn,Dairy,373,Kenburn_control,12_01_2024,Off-farm bare fence,38,39.37421368,5,8.111383867,1.355023149,1.632359511
+Old SNH Kenburn 2023/24,Old SNH,2023/24,Kenburn,Dairy,339,Kenburn_old,12_01_2024,Old,127,121.7982581,15,14.90925546,1.391686934,1.750594759
+Bare fence Kowhai 2021/22,Bare fence,2021/22,Kowhai,Dairy,260,Kowhai_bare,21_01_2022,On-farm bare fence,64,64.54435713,8,7.570509221,1.577228725,1.492976895
+Control farm Kowhai 2021/22,Control farm,2021/22,Kowhai,Dairy,254,Kowhai_control,21_01_2022,Off-farm bare fence,36,51.13475305,6,7.029730846,1.374956607,1.250357355
+Old SNH Kowhai 2021/22,Old SNH,2021/22,Kowhai,Dairy,275,Kowhai_old,21_01_2022,Old,190,119.3636036,13,10.74625848,0.908503246,1.226261892
+Bare fence Kowhai 2022/23,Bare fence,2022/23,Kowhai,Dairy,196,Kowhai_bare,15_12_2022,On-farm bare fence,18,17.47047913,5,4.802290824,1.1169259,1.103706811
+Control farm Kowhai 2022/23,Control farm,2022/23,Kowhai,Dairy,224,Kowhai_control,15_12_2022,Off-farm bare fence,13,14.04597248,3,4.417196103,0.53596105,0.950601919
+Old SNH Kowhai 2022/23,Old SNH,2022/23,Kowhai,Dairy,223,Kowhai_old,15_12_2022,Old,53,65.54966855,6,9.059185091,0.697918032,0.990941881
+Old SNH Kowhai 2023/24,Old SNH,2023/24,Kowhai,Dairy,316,Kowhai_old,12_01_2024,Old,116,138.5367077,12,14.55157479,0.770347659,1.517337631
+Bare fence Lochan_Mor 2021/22,Bare fence,2021/22,Lochan_Mor,Dairy,122,Lochan_Mor_bare,17_02_2022,On-farm bare fence,20,29.21481389,6,5.532445558,1.306911886,1.065880408
+Control farm Lochan_Mor 2021/22,Control farm,2021/22,Lochan_Mor,Dairy,182,Lochan_Mor_control,17_02_2022,Off-farm bare fence,41,56.76486064,7,6.414448825,1.538963269,1.371861941
+Old SNH Lochan_Mor 2021/22,Old SNH,2021/22,Lochan_Mor,Dairy,138,Lochan_Mor_old,17_02_2022,Old,46,66.53120096,10,8.24405778,1.802387685,1.395022961
+Bare fence Lochan_Mor 2022/23,Bare fence,2022/23,Lochan_Mor,Dairy,261,Lochan_Mor_bare,17_12_2022,On-farm bare fence,19,19.96312899,3,5.322999823,0.633039512,1.126484874
+Control farm Lochan_Mor 2022/23,Control farm,2022/23,Lochan_Mor,Dairy,226,Lochan_Mor_control,17_12_2022,Off-farm bare fence,35,21.12831782,6,4.620867327,1.332921951,1.219704506
+Old SNH Lochan_Mor 2022/23,Old SNH,2022/23,Lochan_Mor,Dairy,183,Lochan_Mor_old,17_12_2022,Old,87,56.54072188,8,8.458225419,1.018102861,1.371830021
+Control farm Lochan_Mor 2023/24,Control farm,2023/24,Lochan_Mor,Dairy,202,Lochan_Mor_control,01_03_2024,Off-farm bare fence,40,34.83665899,9,6.657544196,1.757012788,1.601328976
+Old SNH Lochan_Mor 2023/24,Old SNH,2023/24,Lochan_Mor,Dairy,207,Lochan_Mor_old,01_03_2024,Old,108,97.82984827,10,12.41698403,2.008494175,1.801037569
+Control farm Kowhai 2023/24,Control farm,2023/24,Kowhai,Dairy,192,Kowhai_control,12_01_2024,Off-farm bare fence,13,22.3138372,4,6.258535566,1.118968867,1.314162087
+Bare fence Pareka 2021/22,Bare fence,2021/22,Pareka,Dairy,155,Pareka_bare,18_01_2022,On-farm bare fence,31,32.20938855,7,6.172852089,1.707037984,1.421217592
+Control farm Pareka 2021/22,Control farm,2021/22,Pareka,Dairy,146,Pareka_control,18_01_2022,Off-farm bare fence,23,35.35813455,3,5.728384525,0.825956701,1.136969275
+Old SNH Pareka 2021/22,Old SNH,2021/22,Pareka,Dairy,152,Pareka_old,18_01_2022,Old,71,54.31214941,9,8.560382125,1.036881602,1.425865266
+Bare fence Pareka 2022/23,Bare fence,2022/23,Pareka,Dairy,231,Pareka_bare,16_12_2022,On-farm bare fence,13,15.96689482,7,5.140710913,1.844621476,1.325904174
+Control farm Pareka 2022/23,Control farm,2022/23,Pareka,Dairy,198,Pareka_control,16_12_2022,Off-farm bare fence,18,14.23167798,4,4.274472218,0.925701911,1.022823216
+Old SNH Pareka 2022/23,Old SNH,2022/23,Pareka,Dairy,223,Pareka_old,16_12_2022,Old,37,50.48921122,9,9.144493302,1.781020583,1.446258983
+Bare fence Pareka 2023/24,Bare fence,2023/24,Pareka,Dairy,233,Pareka_bare,12_01_2024,On-farm bare fence,12,25.41759593,6,7.52104256,1.560710409,1.742219537
+Control farm Pareka 2023/24,Control farm,2023/24,Pareka,Dairy,256,Pareka_control,12_01_2024,Off-farm bare fence,24,32.56663636,9,7.136833187,1.922188297,1.56367405
+Old SNH Pareka 2023/24,Old SNH,2023/24,Pareka,Dairy,216,Pareka_old,12_01_2024,Old,35,76.11953182,11,12.61799905,2.086256092,1.808560679
+Bare fence Pocock 2021/22,Bare fence,2021/22,Pocock,Dairy,190,Pocock_bare,04_03_2022,On-farm bare fence,83,56.42397372,5,6.647083826,0.514945216,1.258991967
+New SNH Pocock 2021/22,New SNH,2021/22,Pocock,Dairy,144,Pocock_plant1,04_03_2022,One year old,94,65.83282485,6,7.570014417,0.649882061,1.020424579
+Old SNH Pocock 2021/22,Old SNH,2021/22,Pocock,Dairy,162,Pocock_old,04_03_2022,Old,84,74.26186532,11,9.092583249,1.606993884,1.565992703
+Bare fence Pocock 2022/23,Bare fence,2022/23,Pocock,Dairy,487,Pocock_bare,02_02_2023,On-farm bare fence,37,45.26661447,6,6.874153918,1.407404731,1.3975499
+New SNH Pocock 2022/23,New SNH,2022/23,Pocock,Dairy,451,Pocock_plant1,02_02_2023,Two year old,54,83.91067599,10,9.706603229,1.793024381,1.504821721
+Old SNH Pocock 2022/23,Old SNH,2022/23,Pocock,Dairy,430,Pocock_old,02_02_2023,Old,78,116.8619646,10,12.30806119,1.750878572,1.842103188
+Bare fence Pocock 2023/24,Bare fence,2023/24,Pocock,Dairy,191,Pocock_bare,26_02_2024,On-farm bare fence,36,31.15119333,9,6.896596379,1.895332011,1.406454312
+New SNH Pocock 2023/24,New SNH,2023/24,Pocock,Dairy,147,Pocock_plant1,26_02_2024,Three year old,73,74.90576472,14,11.84822459,2.020518627,1.92818014
+Old SNH Pocock 2023/24,Old SNH,2023/24,Pocock,Dairy,152,Pocock_old,26_02_2024,Old,104,71.99594614,18,11.35493657,2.434551254,1.76964956
+Bare fence Te_maania 2021/22,Bare fence,2021/22,Te_maania,Dairy,137,Te_maania_bare,21_01_2022,On-farm bare fence,30,31.7419991,7,5.859478442,1.643612721,1.285024865
+Control farm Te_maania 2021/22,Control farm,2021/22,Te_maania,Dairy,149,Te_maania_control,21_01_2022,Off-farm bare fence,69,46.67055162,7,5.788850468,1.635036963,1.205312231
+Old SNH Te_maania 2021/22,Old SNH,2021/22,Te_maania,Dairy,164,Te_maania_old,21_01_2022,Old,107,72.36609152,9,8.590821876,1.456155349,1.180012316
+Bare fence Te_maania 2022/23,Bare fence,2022/23,Te_maania,Dairy,286,Te_maania_bare,15_12_2022,On-farm bare fence,13,21.22353153,5,5.58278405,1.311431337,1.33506745
+Control farm Te_maania 2022/23,Control farm,2022/23,Te_maania,Dairy,150,Te_maania_control,15_12_2022,Off-farm bare fence,13,14.41848909,2,3.834958278,0.690185676,0.962651088
+Old SNH Te_maania 2022/23,Old SNH,2022/23,Te_maania,Dairy,210,Te_maania_old,15_12_2022,Old,55,59.61826771,6,8.691681867,0.839910381,1.141727599
+Old SNH Te_maania 2023/24,Old SNH,2023/24,Te_maania,Dairy,292,Te_maania_old,12_01_2024,Old,91,123.9016393,9,13.85614305,0.941485045,1.659961353
+Bare fence Terrace_view 2021/22,Bare fence,2021/22,Terrace_view,Dairy,170,Terrace_view_bare,18_01_2022,On-farm bare fence,83,48.98694473,9,6.397931583,1.448531856,1.282074442
+Control farm Terrace_view 2021/22,Control farm,2021/22,Terrace_view,Dairy,170,Terrace_view_control,18_01_2022,Off-farm bare fence,118,68.55570414,11,6.302699434,1.673376899,1.342029064
+New SNH Terrace_view 2021/22,New SNH,2021/22,Terrace_view,Dairy,282,Terrace_view_plant1,18_01_2022,One year old,126,124.9952943,8,9.903722053,1.144891258,1.321474396
+Old SNH Terrace_view 2021/22,Old SNH,2021/22,Terrace_view,Dairy,186,Terrace_view_old,18_01_2022,Old,140,103.1901688,11,9.535885868,1.878927577,1.564386464
+Bare fence Terrace_view 2022/23,Bare fence,2022/23,Terrace_view,Dairy,201,Terrace_view_bare,14_12_2022,On-farm bare fence,9,19.77258156,3,4.857653179,0.683738906,1.086921051
+Control farm Terrace_view 2022/23,Control farm,2022/23,Terrace_view,Dairy,170,Terrace_view_control,14_12_2022,Off-farm bare fence,21,21.05432473,4,4.164230195,1.035695964,1.096482959
+New SNH Terrace_view 2022/23,New SNH,2022/23,Terrace_view,Dairy,212,Terrace_view_plant1,14_12_2022,Two year old,26,44.88119543,6,7.182333848,1.431138522,1.190417236
+Old SNH Terrace_view 2022/23,Old SNH,2022/23,Terrace_view,Dairy,173,Terrace_view_old,14_12_2022,Old,37,64.00532644,5,8.491414671,1.039562633,1.388216772
+Bare fence Terrace_view 2023/24,Bare fence,2023/24,Terrace_view,Dairy,257,Terrace_view_bare,29_02_2024,On-farm bare fence,43,38.85226606,8,7.812935169,1.843689791,1.605519405
+Control farm Terrace_view 2023/24,Control farm,2023/24,Terrace_view,Dairy,325,Terrace_view_control,29_02_2024,Off-farm bare fence,98,68.1808305,10,8.128219722,1.970023989,1.806022282
+New SNH Terrace_view 2023/24,New SNH,2023/24,Terrace_view,Dairy,264,Terrace_view_plant1,29_02_2024,Three year old,204,131.6996139,19,14.97402365,2.176561307,2.191889184
+Old SNH Terrace_view 2023/24,Old SNH,2023/24,Terrace_view,Dairy,192,Terrace_view_old,29_02_2024,Old,203,108.890281,19,12.37133116,2.245503372,1.80921717

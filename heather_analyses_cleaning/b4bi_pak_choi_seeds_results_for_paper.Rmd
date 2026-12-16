@@ -4,6 +4,7 @@ author: "Heather Jenkins"
 date: "`r format(Sys.time(), '%d %B %Y')`"
 output:
   word_document:
+    reference_docx: C:/Users/HRLHXJ/OneDrive - Bioeconomy/Documents/BSI_Short_Report_Template.dotx
 ---
 
 <!-- output: -->
@@ -489,14 +490,16 @@ preddata %>%
 ## Join the datasets
 
 ```{r}
-pc_eddy <- read_excel("Excel_files_from_Brad/PakChoi_Diversity_estimates_forHeatherNov2026.xlsx") %>%
+pc_eddy <- read.csv("Excel_files_from_Brad/PakChoi_Diversity_estimates_forHeatherDec2026.csv") %>% # read_excel("Excel_files_from_Brad/PakChoi_Diversity_estimates_forHeatherNov2026.xlsx")
   mutate(Season=str_replace(Season, "/", "-"),
          unique_sample=str_replace(unique_sample, "/", "-"),
          unique_sample=str_replace(unique_sample, "_maan", "_Maan"),
+         unique_sample=str_replace(unique_sample, "Nut_Point", "Nutpoint"),
          unique_sample=str_replace(unique_sample, "_view", "_View"),
          Farm_name=str_replace(Farm_name, "_maan", "_Maan"),
+         Farm_name=str_replace(Farm_name, "Nut_Point", "Nutpoint"),
          Farm_name=str_replace(Farm_name, "_view", "_View")) %>%
-  rename(flower_count=`Flower count`)
+  rename(flower_count=`Flower.count`, Farm_type=Farm.type)
                       
 newdat <- pc_mod %>% 
   dplyr::select(Treatment, Boundary_type, Type_of_farm, Year, Site, Rep, Seeds_viable) %>% 
@@ -519,10 +522,10 @@ newdat <- newdat %>%
   dplyr::select(-Type_of_farm, -Boundary_type)
 
 pc_mod2 <- newdat %>% inner_join(pc_eddy, by=c("unique_sample", "Season", "Farm_name")) %>%
-  dplyr::select(unique_sample, Season, Date, `Farm type`, Site, Farm_name, Boundary_descriptor, Boundary_descriptor_full, everything())
+  dplyr::select(unique_sample, Season, Date, Farm_type, Site, Farm_name, Boundary_descriptor, Boundary_descriptor_full, everything())
 
-# setdiff(newdat$unique_sample, pc_eddy$unique_sample)
-# setdiff(pc_eddy$unique_sample, newdat$unique_sample) 
+setdiff(newdat$unique_sample, pc_eddy$unique_sample)
+setdiff(pc_eddy$unique_sample, newdat$unique_sample) 
 
 # table(pc_mod2$Type_of_farm, pc_mod2$`Farm type`)
 # table(pc_mod2$Boundary_type, pc_mod2$Boundary_descriptor)
@@ -531,7 +534,7 @@ pc_mod2 <- newdat %>% inner_join(pc_eddy, by=c("unique_sample", "Season", "Farm_
 These unique_sample values are missing from the seed data:
 `r setdiff(pc_eddy$unique_sample, newdat$unique_sample)`.
 
-The data has 64 observations when it is joined together.
+The data has 107 observations when it is joined together.
 
 ```{r}
 str(pc_mod2)
@@ -567,23 +570,34 @@ plotIndiv(coef.pca, comp = c(1, 2), ind.names = FALSE,
 
 ## Multilevel PCA with predicted data
 
-This accounts for multiple observations from the same site.
+This accounts for multiple observations from the same site. Needed to remove 6 sites with only 1 observation each.
 
 ```{r, fig.width=8, fig.height=5}
 pc_mod2 <- pc_mod2 %>% column_to_rownames(var="unique_sample")
-X <- pc_mod2 %>% dplyr::select(starts_with("predicted"))
-design <- pc_mod2 %>% dplyr::select(Site)
+
+# X <- pc_mod2 %>% dplyr::select(starts_with("predicted"))
+# design <- pc_mod2 %>% dplyr::select(Site)
+# table(design$Site)
+
+pc_mod2_sub <- pc_mod2 %>%
+  filter( !(Site %in% c("FAR_control", "Garrickfield_bare", "Garrickfield_old", "Limbrick_control", "Nut_Point_control", "Nut_Point_old")) )
+
+X <- pc_mod2_sub %>% 
+  dplyr::select(starts_with("predicted"))
+
+design <- pc_mod2_sub %>% 
+  dplyr::select(Site)
 
 coef.pca <- mixOmics::pca(X, ncomp = 2, center = TRUE, scale = TRUE, multilevel = design) 
 
 plotIndiv(coef.pca, comp = c(1, 2), ind.names = FALSE, 
-          group = pc_mod2$Season, 
+          group = pc_mod2_sub$Season, 
           ellipse=TRUE, 
           legend = TRUE, title = paste0("PCA using four predicted variables"), 
           size.title=rel(1))
 
 plotIndiv(coef.pca, comp = c(1, 2), ind.names = FALSE, 
-          group = pc_mod2$Boundary_descriptor,
+          group = pc_mod2_sub$Boundary_descriptor,
           ellipse=TRUE, 
           col=my_colors[unique(pc_mod2$Boundary_descriptor)], 
           legend = TRUE, title = paste0("PCA using four predicted variables"), 
@@ -593,7 +607,7 @@ plotIndiv(coef.pca, comp = c(1, 2), ind.names = FALSE,
 ## PLS-DA with predicted data
 
 ```{r, fig.width=8, fig.height=5}
-Y <- pc_mod2$Boundary_descriptor
+Y <- pc_mod2_sub$Boundary_descriptor
 
 # ggpairs(X) Not issue with high correlations
 
@@ -610,7 +624,7 @@ splsda.result <- mixOmics::plsda(X, Y, ncomp = 2, multilevel = design, max.iter 
 plotIndiv(splsda.result,
           ind.names = FALSE, 
           group = Y, 
-          col=my_colors[unique(pc_mod2$Boundary_descriptor)], 
+          col=my_colors[unique(pc_mod2_sub$Boundary_descriptor)], 
           ellipse = TRUE,
           legend = TRUE, title = paste0("PLS-DA using four predicted variables"), 
           size.title=rel(1))
@@ -621,20 +635,20 @@ plotIndiv(splsda.result,
 This accounts for multiple observations from the same site.
 
 ```{r, fig.width=8, fig.height=5}
-X <- pc_mod2 %>% dplyr::select(starts_with("raw"))
-design <- pc_mod2 %>% dplyr::select(Site)
+X <- pc_mod2_sub %>% dplyr::select(starts_with("raw"))
+design <- pc_mod2_sub %>% dplyr::select(Site)
 
 coef.pca <- mixOmics::pca(X, ncomp = 2, center = TRUE, scale = TRUE, multilevel = design) 
 
 plotIndiv(coef.pca, comp = c(1, 2), ind.names = FALSE, 
-          group = pc_mod2$Season, 
+          group = pc_mod2_sub$Season, 
           ellipse=TRUE, 
           legend = TRUE, title = paste0("PCA using four raw variables"), 
           size.title=rel(1))
 
 plotIndiv(coef.pca, comp = c(1, 2), ind.names = FALSE, 
-          group = pc_mod2$Boundary_descriptor,
-          col=my_colors[unique(pc_mod2$Boundary_descriptor)], 
+          group = pc_mod2_sub$Boundary_descriptor,
+          col=my_colors[unique(pc_mod2_sub$Boundary_descriptor)], 
           ellipse=TRUE, 
           legend = TRUE, title = paste0("PCA using four raw variables"), 
           size.title=rel(1))
@@ -643,7 +657,7 @@ plotIndiv(coef.pca, comp = c(1, 2), ind.names = FALSE,
 ## PLS-DA with raw data
 
 ```{r, fig.width=8, fig.height=5}
-Y <- pc_mod2$Boundary_descriptor
+Y <- pc_mod2_sub$Boundary_descriptor
 
 set.seed(19) 
 splsda.result <- mixOmics::plsda(X, Y, ncomp = 2, multilevel = design, max.iter = 1000) # run the method
@@ -658,8 +672,49 @@ splsda.result <- mixOmics::plsda(X, Y, ncomp = 2, multilevel = design, max.iter 
 plotIndiv(splsda.result,
           ind.names = FALSE, 
           group = Y, 
-          col=my_colors[unique(pc_mod2$Boundary_descriptor)], 
+          col=my_colors[unique(pc_mod2_sub$Boundary_descriptor)], 
           ellipse = TRUE,
           legend = TRUE, title = paste0("PLS-DA using four raw variables"), 
           size.title=rel(1))
+```
+
+## Mixed-effects linear model with predicted variables
+
+Fitted a lmer() to predict predicted_seed_deficit with covariates of flower_count, predicted_counts, predicted_sprichness and predicted_shanrichness, plus the factors Boundary_descriptor and Season with their two-way interaction. There is a random effect for Site. 
+
+```{r}
+pc_mod2 <- pc_mod2 %>%
+  mutate(across(where(is.character), as.factor))
+
+str(pc_mod2)
+
+mod.lm <- lmer(predicted_seed_deficit ~ flower_count + predicted_counts + predicted_sprichness + 
+                 predicted_shanrichness + Boundary_descriptor*Season + 
+                 (1|Site), data=pc_mod2)
+
+# AIC(mod.lm); BIC(mod.lm)
+residplot(mod.lm, newwd = FALSE)
+# summary(mod.lm)
+simres <- simulateResiduals(fittedModel = mod.lm)
+# testOutliers(simres)
+plot(simres)
+kable(Anova(mod.lm),digits=6, format = "pandoc")
+```
+
+## Mixed-effects linear model with raw variables
+
+Fitted a lmer() to predict raw_seed_deficit with covariates of flower_count, raw_counts, raw_sprichness and raw_shanrichness, plus the factors Boundary_descriptor and Season with their two-way interaction. There is a random effect for Site. 
+
+```{r}
+mod.lm <- lmer(raw_seed_deficit ~ flower_count + raw_counts + raw_sprichness + 
+                 raw_shanrichness + Boundary_descriptor*Season + 
+                 (1|Site), data=pc_mod2)
+
+# AIC(mod.lm); BIC(mod.lm)
+residplot(mod.lm, newwd = FALSE)
+# summary(mod.lm)
+simres <- simulateResiduals(fittedModel = mod.lm)
+# testOutliers(simres)
+plot(simres)
+kable(Anova(mod.lm),digits=6, format = "pandoc")
 ```
